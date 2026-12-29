@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p .build
-flags="-mabi=ms -maccumulate-outgoing-args -mno-red-zone -fshort-wchar -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -fno-tree-loop-distribute-patterns"
+flags="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -mabi=ms -maccumulate-outgoing-args -mno-red-zone -fshort-wchar -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -fno-tree-loop-distribute-patterns"
 make_import() {
   lib="$1"; shift
   printf 'LIBRARY %s.dll\nEXPORTS\n' "$lib" > ".build/$lib.def"
@@ -20,7 +20,7 @@ make_import KERNEL32 GetModuleFileNameW GetModuleHandleW GetProcAddress DisableT
 make_import USER32 GetForegroundWindow GetWindowThreadProcessId
 make_import ADVAPI32 RegGetValueW
 mkdir -p .build/imgui
-cppflags="-mabi=ms -maccumulate-outgoing-args -mno-red-zone -fshort-wchar -mms-bitfields -fno-builtin -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -fno-tree-loop-distribute-patterns -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -fpie -O2 -D_WIN32 -DIMGUI_DISABLE_TIME_FUNCTIONS -DIMGUI_DISABLE_FILE_FUNCTIONS -DIMGUI_DISABLE_DEFAULT_ALLOCATORS -DTRACKIR_GNU_CRT -Icompat -Iinclude -Ithird_party/imgui-1.92.9-docking"
+cppflags="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -mabi=ms -maccumulate-outgoing-args -mno-red-zone -fshort-wchar -mms-bitfields -fno-builtin -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -fno-tree-loop-distribute-patterns -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -fpie -O2 -D_WIN32 -DIMGUI_DISABLE_TIME_FUNCTIONS -DIMGUI_DISABLE_FILE_FUNCTIONS -DIMGUI_DISABLE_DEFAULT_ALLOCATORS -DTRACKIR_GNU_CRT -Icompat -Iinclude -Ithird_party/imgui-1.92.9-docking"
 for source in imgui imgui_draw imgui_widgets imgui_tables; do
     g++ $cppflags '-DIMGUI_USER_CONFIG="imconfig_game.h"' -c third_party/imgui-1.92.9-docking/"$source".cpp -o .build/imgui/"$source".o
 done
