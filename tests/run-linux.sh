@@ -22,3 +22,5 @@ gcc -O2 -Wall -Wno-unused-parameter -Wno-unused-variable -Iinclude -I.build test
 .build/pe_smoke mods/trackir/dt_trackir.dll fallback
 .build/pe_smoke mods/trackir/dt_trackir.dll side
 .build/pe_smoke mods/trackir/dt_trackir.dll limits
+.build/pe_smoke mods/trackir/dt_trackir.dll conflict
+.build/pe_smoke mods/trackir/dt_trackir.dll unsupported

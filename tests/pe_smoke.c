@@ -32,7 +32,7 @@ static char yUpText[16]="10";
 static char xGainText[16]="100",xLimitText[16]="15",xDeadzoneText[16]="2",xInvertText[16]="false",xEnabledText[16]="true";
 static int saves,centers,cardCalls,foregroundNow=1,mouseOwned,mouseClaims,mouseReleases;
 static unsigned char* peBase;
-static int missingRuntime, fallbackRuntime, crtLoads, crtLookups;
+static int missingRuntime, fallbackRuntime, crtLoads, crtLookups, hookRefused, unavailableToast;
 static void *uiContext,*uiIO,*uiWindow;
 static unsigned char joyState[2][128];
 static int joyAvailable[2]={1,1};
@@ -64,7 +64,7 @@ static void put64(void* p,uint64_t v){memcpy(p,&v,8);}
 static MS void Log(const char* m,const char* fmt,...){assert(!strcmp(m,"trackir"));logs++;if(strstr(fmt,"ready;"))ready++;if(strstr(fmt,"stopped:"))stopped++;}
 static MS int Subscribe(const char* m,int e,void* fn){assert(e==ML_FRAME);frame=(Frame)fn;return 1;}
 static MS uint64_t Orig(uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint64_t e,uint64_t f,uint64_t g){assert(a==1&&b==2&&c==(uintptr_t)&cam&&d==(uintptr_t)&invalid&&e==5&&f==6&&g==7);assert(cam.yaw==expected.yaw&&cam.pitch==expected.pitch&&cam.x==expected.x&&cam.y==expected.y&&cam.z==expected.z);origCalls++;return 456;}
-static MS int HookCall(const char* m,uint32_t a,uint32_t b,void* fn,void** out){assert(a==0x973fa7&&b==0x946bb0);hook=(Hook)fn;*out=(void*)&Orig;return 1;}
+static MS int HookCall(const char* m,uint32_t a,uint32_t b,void* fn,void** out){assert(a==0x922f74&&b==0x907090);if(hookRefused)return 0;hook=(Hook)fn;*out=(void*)&Orig;return 1;}
 static MS int KeyPressed(const char* m,const char* n){if(!strcmp(n,"toggle test")&&toggle){toggle=0;return 1;}if(pressed&&!strcmp(pressed,n)){pressed=0;return 1;}return 0;}
 static MS int Setting(const char* m,const char* n,char* out,int z){const char* value=!strcmp(n,"joystick toggle")?bindingText[0]:!strcmp(n,"joystick recenter")?bindingText[1]:!strcmp(n,"yaw sensitivity")?gainText:!strcmp(n,"x sensitivity")?xGainText:!strcmp(n,"x limit cm")?xLimitText:!strcmp(n,"x deadzone cm")?xDeadzoneText:!strcmp(n,"invert x")?xInvertText:!strcmp(n,"x enabled")?xEnabledText:!strcmp(n,"z sensitivity")?"150":!strcmp(n,"y sensitivity")?"100":!strcmp(n,"y limit up cm")?yUpText:!strcmp(n,"y limit down cm")?"15":strstr(n,"sensitivity")?"65":"false";snprintf(out,z,"%s",value);return strlen(out);}
 static MS int SetSetting(const char* m,const char* n,const char* v){
@@ -101,7 +101,7 @@ static void startUI(void){
  assert(pixels&&w&&h&&bpp==4);
 }
 static void uiStep(void){
- now+=16;CALL(newFrame,void(MS*)(void))();frame(1);hook(1,2,(uintptr_t)&cam,(uintptr_t)&invalid,5,6,7);
+ now+=16;CALL(newFrame,void(MS*)(void))();frame(1);if(hook)hook(1,2,(uintptr_t)&cam,(uintptr_t)&invalid,5,6,7);
  CALL(render,void(MS*)(void))();
  if(mouseOwned){void* draw=CALL(getDrawData,void*(MS*)(void))();assert(draw);if(*(int*)((char*)draw+ImDrawData_TotalVtxCount)>0)cardCalls++;}
 }
@@ -115,7 +115,7 @@ static void findAndClick(int id,const char* label,float x,float y0,float y1){
  for(float y=y0;y<=y1;y+=5){mousePos(x,y);uiStep();if(hovered()==target){printf("Click %s/%d at %.0f %.0f\n",label,id,x,y);click(x,y);return;}}
  fprintf(stderr,"could not find ImGui item %s id %u in x=%.0f y=%.0f..%.0f\n",label,target,x,y0,y1);abort();
 }
-static MS void Toast(const char* t){if(strstr(t,"centered"))centers++;}
+static MS void Toast(const char* t){if(strstr(t,"centered"))centers++;if(strstr(t,"camera unavailable"))unavailableToast++;}
 static MS uintptr_t Controlled(uintptr_t s){return s?1234:0;}
 static MS int PlayerPos(uintptr_t s,double* v){v[0]=1;v[1]=2;v[2]=3;return 1;}
 static MS int Name(uintptr_t m,char* o,int n){strcpy(o,"excavator");return 9;}
@@ -270,12 +270,31 @@ int main(int argc,char** argv){
   unsigned char* names=image+u32(d),*iat=image+u32(d+16);
   while(u64(names)){uint64_t r=u64(names);assert(r<size);put64(iat,(uintptr_t)bind((char*)image+r+2));names+=8;iat+=8;}
  }
- peBase=image;api.version=5;api.game_id="8bc760ee0dcf";
+ peBase=image;api.version=5;api.game_id="d92831bb5c11";
+ hookRefused=argc==3&&!strcmp(argv[2],"conflict");
+ if(argc==3&&!strcmp(argv[2],"unsupported"))api.game_id="8bc760ee0dcf";
 #define A(field,fn) api.field=(__typeof__(api.field))(void*)&fn
  A(Log,Log);A(Subscribe,Subscribe);A(HookCall,HookCall);A(KeyPressed,KeyPressed);A(Setting,Setting);A(SetSetting,SetSetting);A(Card,Card);A(ImGui,ImGuiInfo);A(FreeMouse,FreeMouse);A(Toast,Toast);A(Controlled,Controlled);A(PlayerPos,PlayerPos);A(MachineName,Name);A(Session,Session);
 #undef A
  typedef int (MS *Entry)(void*,uint32_t,void*);
- assert(((Entry)(image+entry))(image,1,0)==1&&ready&&hook&&frame);
+ assert(((Entry)(image+entry))(image,1,0)==1);
+ if(argc==3&&!strcmp(argv[2],"unsupported")){assert(!hook&&!frame&&!ready);puts("Public and unsupported builds safely rejected.");return 0;}
+ if(hookRefused){
+  assert(!hook&&!ready&&frame);
+  frame(1);assert(unavailableToast==1&&!poseCalls&&!writes);
+  startUI();pressed="open settings";uiStep();uiStep();
+  assert(mouseOwned&&cardCalls>0&&joyScans==1&&!poseCalls&&!writes);
+  uiWindow=CALL(findWindow,void*(MS*)(const char*))("TrackIR 5 - Settings###DirtTownTrackIRSettings");assert(uiWindow);
+  float* pos=(float*)((char*)uiWindow+ImGuiWindow_Pos);float y=pos[1];
+  findAndClick(0,"##gain",pos[0]+400,y+60,y+250);
+  for(int i=0;i<30;i++)uiStep();
+  assert(saves==1&&strcmp(gainText,"65")&&!poseCalls&&!writes);
+  pressed="open settings";uiStep();assert(!mouseOwned&&mouseReleases==1);
+  toggle=1;frame(1);assert(unavailableToast==2&&!poseCalls&&!writes);
+  puts("Refused hook: settings opened, slider saved, mouse released; tracking blocked, zero camera writes.");
+  return 0;
+ }
+ assert(ready&&hook&&frame);
  camInitial=expected=cam;
  if(argc==3&&!strcmp(argv[2],"limits")){extendedLimitsSmoke();return 0;}
  if(argc==3&&!strcmp(argv[2],"side")){lateralSmoke();return 0;}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0-staging.1 – Staging5 beta
+- Separate Staging5 build `d92831bb5c11` (Steam 27700264), requires Mod Loader 4.1.7.
+- Settings menu stays available if the camera hook is refused; tracking remains disabled.
+- Tested by Peter in-game on the exact Staging5 build. The shared-camera conflict remains unresolved.
+
 ## 0.7.1 – Public
 - Stable release for Public build `8bc760ee0dcf` (Steam 27535554).
 - Adjustable upward and sideways displacement limits, 15 cm default and 40 cm maximum.

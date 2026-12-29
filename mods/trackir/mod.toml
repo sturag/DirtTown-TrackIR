@@ -1,10 +1,10 @@
-name = "DirtTown TrackIR"
-version = "0.7.1"
+name = "DirtTown TrackIR - Staging Beta"
+version = "0.8.0-staging.1"
 author = "Peter"
 description = "TrackIR 5 native 5-axis head tracking, mouse-operated in-game settings and DirectInput button binding"
-loader = "4.1.6"
+loader = "4.1.7"
 enabled = true
-game = ["8bc760ee0dcf"]
+game = ["d92831bb5c11"]
 needs = ["dt_trackir.dll"]
 events = ["frame"]
 

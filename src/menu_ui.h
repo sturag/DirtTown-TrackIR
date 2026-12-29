@@ -7,7 +7,7 @@ extern "C" {
 enum { MENU_MOTION_COUNT=15 };
 typedef struct {
     int value[MENU_MOTION_COUNT]; /* angles, Z, Y, up/down, 4 inversions, X gain/limit/deadzone/invert/enabled */
-    int active,learning,controllerCount,controllerError;
+    int active,learning,controllerCount,controllerError,hookReady;
     char binding[2][96];
     char shortcut[48];
 } TrackMenuModel;

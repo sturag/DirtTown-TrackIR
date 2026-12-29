@@ -1,4 +1,4 @@
-/* DirtTown TrackIR 0.7.1 preview; exact build 8bc760ee0dcf.
+/* DirtTown TrackIR 0.8.0-staging.1 preview; exact build d92831bb5c11.
    Camera call RVAs from DirtTownModLoader (MIT, veilednet).
    Camera layout reference: Drone Cam (MIT, MattZepolStudio), older build.
    TrackIR API layout: NaturalPoint SDK 2.0 supplied by user.
@@ -7,9 +7,9 @@
 #include <stdint.h>
 #include "modloader.h"
 #define MOD "trackir"
-#define BUILD "8bc760ee0dcf"
-#define CAM_CALL 0x973FA7u
-#define CAM_FN 0x946BB0u
+#define BUILD "d92831bb5c11"
+#define CAM_CALL 0x922F74u
+#define CAM_FN 0x907090u
 #define RAD (0.017453292519943295f)
 typedef uint64_t (*CamFn)(uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
 typedef int (WINAPI *NoArg)(void);
@@ -267,7 +267,7 @@ static uint64_t CameraHook(uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint64_t 
     }
     if(candidate!=p){candidate=p;candidateFrames=0;}
     if(candidateFrames<3){candidateFrames++;return result;}
-    // Confirmed by v0.1 log: arg3 is the valid camera, arg4 is not.
+    // Confirmed by Staging5 camera probe: arg3 is the valid camera, arg4 is not.
     // Check the latter periodically and refuse ambiguous camera structs.
     if(now-lastDiag>=750){
         Camera other;int v4=camRead((uintptr_t)d,&other);
@@ -325,7 +325,6 @@ static void stopRun(const char* why){
     ml->Toast("TrackIR off");
 }
 static void OnFrame(uintptr_t site){
-    if(!hookReady)return;
     uint64_t now=GetTickCount64();
     uintptr_t m=site?ml->Controlled(site):0;
     if(active&&(fault||!site||!m||m!=machine||ml->Session(0)||!foreground())){
@@ -351,6 +350,7 @@ static void OnFrame(uintptr_t site){
     int toggleButton=!wasMenu&&(input.actions&1);
     int centerButton=!wasMenu&&(input.actions&2);
     if(toggleKey||toggleButton||(uiActions&1)){
+        if(!hookReady){ml->Toast("TrackIR: camera unavailable; check modloader.log");return;}
         if(active){stopRun("hotkey");return;}
         if(!site||!m||ml->Session(0)||!foreground()||!ml->PlayerPos(site,player)){
             ml->Toast("TrackIR: enter a machine in singleplayer first");return;
@@ -379,9 +379,9 @@ BOOL WINAPI DllMain(HINSTANCE h,DWORD why,LPVOID reserved){
     if(!ml->Subscribe(MOD,ML_FRAME,(void*)&OnFrame)){ml->Log(MOD,"frame unavailable; no mod active");return TRUE;}
     if(!relocation_anchor)return TRUE;
     if(!ml->HookCall(MOD,CAM_CALL,CAM_FN,(void*)&CameraHook,(void**)&original)){
-        ml->Log(MOD,"camera HookCall refused; test inactive");return TRUE;
+        ml->Log(MOD,"camera HookCall refused; tracking unavailable; settings remain available with Ctrl+Alt+J");return TRUE;
     }
     hookReady=1;
-    ml->Log(MOD,"v0.7.1 ready; build %s; Ctrl+Alt+J settings window; direct joystick learning; confirmed camera arg3",BUILD);
+    ml->Log(MOD,"v0.8.0-staging.1 ready; build %s; Ctrl+Alt+J settings window; direct joystick learning; confirmed camera arg3",BUILD);
     return TRUE;
 }

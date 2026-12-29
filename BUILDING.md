@@ -1,6 +1,6 @@
-# Building Dirt Town TrackIR – v0.7.1
+# Building Dirt Town TrackIR – v0.8.0-staging.1
 
-This archive contains the source tree used for the v0.7.1 release, the
+This archive contains the source tree used for the v0.8.0-staging.1 beta, the
 manifest, pinned Dear ImGui sources, build scripts and simulated tests.
 The original C/C++ implementation is unchanged. No precompiled DLL,
 NaturalPoint SDK headers, sample projects or NPClient binaries are included.
@@ -46,12 +46,12 @@ Windows imports. They are not a replacement for a real Dirt Town/TrackIR
 Windows test. Do not install any .build artifacts in the game.
 
 ## Published release reference
-Version: 0.7.1
-Supported game build: public 8bc760ee0dcf (Steam 27535554)
-Original published dt_trackir.dll SHA-256:
-d3fb8d01bb88b93df63c6f9c2770817df9e92273e1b0f812f0a9e77085090858
+Version: 0.8.0-staging.1
+Supported game build: Staging5 d92831bb5c11 (Steam 27700264)
+Locally tested GNU beta dt_trackir.dll SHA-256:
+4f6830c87ae4a7dba8c658babcc9c4eceb76ffd2f7bf5199fdc24a55ac7d6dee
 
-This hash identifies the released binary; it does not attest to safety.
+This hash identifies the tested beta binary; it does not attest to safety.
 Compiler versions and PE timestamps can make independent builds differ.
 
 ## Review map

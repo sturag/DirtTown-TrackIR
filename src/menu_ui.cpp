@@ -91,9 +91,11 @@ extern "C" int TrackMenuDraw(const MLImGui* g,const TrackMenuModel* m,TrackMenuR
         ImFont* f=(ImFont*)g->font_regular;
         bool fontPushed=false;
         if(f){float fs=ImGui::GetStyle().FontScaleMain*ImGui::GetStyle().FontScaleDpi;if(fs<.05f)fs=1.f;ImGui::PushFont(f,16*k/fs);fontPushed=true;}
-        ImGui::TextColored(m->active?accent:muted,"%s",m->active?"Tracking active":"Tracking off");
+        ImGui::TextColored(!m->hookReady?ImVec4(.67f,.13f,.10f,1):m->active?accent:muted,"%s",!m->hookReady?"Camera unavailable":m->active?"Tracking active":"Tracking off");
         ImGui::SameLine();
+        ImGui::BeginDisabled(!m->hookReady);
         if(ImGui::Button(m->active?"Stop tracking":"Start tracking"))r->toggle=1;
+        ImGui::EndDisabled();
         ImGui::SameLine();
         ImGui::BeginDisabled(!m->active);
         if(ImGui::Button("Recenter"))r->recenter=1;

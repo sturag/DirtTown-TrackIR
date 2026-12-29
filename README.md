@@ -1,5 +1,7 @@
 # Dirt Town – TrackIR Support
 
+**Experimental Staging5 beta.**
+
 Hands-free, five-axis cab camera control for Dirt Town with TrackIR 5.
 Look around, lean in, and keep your hands on the controls.
 
@@ -7,8 +9,8 @@ Look around, lean in, and keep your hands on the controls.
 
 | Branch | Mod version | Game branch and build | Mod Loader |
 |---|---|---|---|
-| `main` (this branch) | 0.7.1 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
-| `staging` | 0.8.0-staging.1 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
+| `main` | 0.7.1 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
+| `staging` (this branch) | 0.8.0-staging.1 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
 
 Windows x64, singleplayer cab view only. New game builds are not automatically supported. **Do not use the Public build on Staging5 or vice versa.** Multiplayer is not supported at present.
 
@@ -38,7 +40,7 @@ Open settings and click **Learn** beside Toggle tracking or Recenter, then press
 
 ## Known limitations
 
-- A different camera mod (including Benks' Overhead Camera) may reserve the same camera hook. The loader can refuse the TrackIR hook; in v0.7.1 this also prevents the menu from opening. Disable the conflicting mod and restart if you choose to test TrackIR separately. A shared loader camera event is being investigated.
+- A different camera mod (including Benks' Overhead Camera) may reserve the same camera hook. The loader can refuse the TrackIR hook. In this beta the settings menu stays available, but camera tracking is disabled and Start Tracking is unavailable. Disable the conflicting mod and restart if you choose to test TrackIR separately. A shared loader camera event is being investigated.
 - No roll axis, multiplayer support, or geometry-aware cab collision detection.
 - A joystick button mapped in both the game and TrackIR may operate both; assign unused buttons.
 

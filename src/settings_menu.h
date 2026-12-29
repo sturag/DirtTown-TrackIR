@@ -67,7 +67,7 @@ static unsigned drawMenu(JoyEvents input,uint64_t now){
     }
     TrackMenuModel model;clear(&model,sizeof model);
     for(int i=0;i<MENU_MOTION_COUNT;i++)model.value[i]=menuValues[i];
-    model.active=active;model.learning=learnAction;model.controllerCount=joyCount;model.controllerError=joyFailed;
+    model.active=active;model.hookReady=hookReady;model.learning=learnAction;model.controllerCount=joyCount;model.controllerError=joyFailed;
     describeBinding(&bindings[0],model.binding[0],sizeof model.binding[0]);
     describeBinding(&bindings[1],model.binding[1],sizeof model.binding[1]);
     if(ml->KeyName)ml->KeyName(MOD,"open settings",model.shortcut,sizeof model.shortcut);
