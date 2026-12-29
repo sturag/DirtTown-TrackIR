@@ -7,10 +7,14 @@ Look around, lean in, and keep your hands on the controls.
 
 | Branch | Mod version | Game branch and build | Mod Loader |
 |---|---|---|---|
-| `main` (this branch) | 0.7.1 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
-| `staging` | 0.8.0-staging.1 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
+| `main` (this branch) | 0.7.2 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
+| `staging` | 0.8.0-staging.2 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
 
 Windows x64, singleplayer cab view only. New game builds are not automatically supported. **Do not use the Public build on Staging5 or vice versa.** Multiplayer is not supported at present.
+
+## Build and validation
+
+Native Windows/MSVC is the preferred release build method. Previous MSVC CI builds for both supported branches were tested in-game by Peter. The updated release packages still require their own in-game and security checks before publication. GNU remains available as an alternative build and mock-test route. A clean scan does not guarantee safety.
 
 ## Features
 
@@ -38,7 +42,7 @@ Open settings and click **Learn** beside Toggle tracking or Recenter, then press
 
 ## Known limitations
 
-- A different camera mod (including Benks' Overhead Camera) may reserve the same camera hook. The loader can refuse the TrackIR hook; in v0.7.1 this also prevents the menu from opening. Disable the conflicting mod and restart if you choose to test TrackIR separately. A shared loader camera event is being investigated.
+- A different camera mod (including Benks' Overhead Camera) may reserve the same camera hook. The loader can refuse the TrackIR hook; on the Public branch this also prevents the menu from opening. Disable the conflicting mod and restart if you choose to test TrackIR separately. A shared loader camera event is being investigated.
 - No roll axis, multiplayer support, or geometry-aware cab collision detection.
 - A joystick button mapped in both the game and TrackIR may operate both; assign unused buttons.
 

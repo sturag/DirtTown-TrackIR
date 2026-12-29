@@ -1,4 +1,4 @@
-DIRTTOWN TRACKIR v0.7.1 - ADJUSTABLE SIDEWAYS AND UPWARD LIMITS
+DIRTTOWN TRACKIR v0.7.2 - ADJUSTABLE SIDEWAYS AND UPWARD LIMITS
 Target: Dirt Town 0.2.0 / build 8bc760ee0dcf / Steam 27535554
 Loader: veilednet Mod Loader 4.1.6. Windows x64, singleplayer only.
 
@@ -159,12 +159,13 @@ v0.7.1 increases the X and upward Y limits to 40 cm, with 15 cm defaults.
 Existing settings are preserved. The limits are adjustable live in the menu
 or in trackir.ini while the game is closed. The actual PE passed the full
 regression, new 40 cm position and combined-envelope tests, and mouse tests
-for both extended sliders (40 cm). v0.7.1 has not been tested in the live
-game. The larger offsets can clip cab geometry; they are not collision tests.
+for both extended sliders (40 cm). v0.7.1 was tested in the live game. The larger offsets can clip cab geometry; they are not collision tests.
 Opening the menu writes runtime and first-frame status to modloader.log.
 The GNU PE build uses the Microsoft x64 ABI and MS-compatible bitfields;
 it has no Windows SEH unwind table.
-An optional MSVC native rebuild script is included.
+MSVC is the preferred release build method. The previous MSVC CI build
+was tested successfully by Peter; validate the updated release package.
+GNU remains available for cross-builds and regression tests.
 
 SOURCES / LICENSES
 src/trackir.c, joystick.h, settings_menu.h, menu_ui.cpp, menu_ui.h, gnu_crt.c: original implementation.

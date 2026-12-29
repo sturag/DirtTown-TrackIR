@@ -1,4 +1,4 @@
-/* DirtTown TrackIR 0.7.1 preview; exact build 8bc760ee0dcf.
+/* DirtTown TrackIR 0.7.2; exact build 8bc760ee0dcf.
    Camera call RVAs from DirtTownModLoader (MIT, veilednet).
    Camera layout reference: Drone Cam (MIT, MattZepolStudio), older build.
    TrackIR API layout: NaturalPoint SDK 2.0 supplied by user.
@@ -382,6 +382,6 @@ BOOL WINAPI DllMain(HINSTANCE h,DWORD why,LPVOID reserved){
         ml->Log(MOD,"camera HookCall refused; test inactive");return TRUE;
     }
     hookReady=1;
-    ml->Log(MOD,"v0.7.1 ready; build %s; Ctrl+Alt+J settings window; direct joystick learning; confirmed camera arg3",BUILD);
+    ml->Log(MOD,"v0.7.2 ready; build %s; Ctrl+Alt+J settings window; direct joystick learning; confirmed camera arg3",BUILD);
     return TRUE;
 }

@@ -1,5 +1,5 @@
 name = "DirtTown TrackIR"
-version = "0.7.1"
+version = "0.7.2"
 author = "Peter"
 description = "TrackIR 5 native 5-axis head tracking, mouse-operated in-game settings and DirectInput button binding"
 loader = "4.1.6"
