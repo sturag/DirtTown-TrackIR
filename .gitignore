@@ -1,0 +1,21 @@
+.build/
+dist/
+.vs/
+*.dll
+*.exe
+*.obj
+*.o
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.zip
+*.log
+*.ini
+*.user
+__pycache__/
+# Never add locally installed vendor software/SDK or personal data.
+NPClient*
+TrackIR_SDK*/
+mod_configs/

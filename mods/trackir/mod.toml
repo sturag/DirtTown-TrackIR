@@ -1,0 +1,109 @@
+name = "DirtTown TrackIR"
+version = "0.7.1"
+author = "Peter"
+description = "TrackIR 5 native 5-axis head tracking, mouse-operated in-game settings and DirectInput button binding"
+loader = "4.1.6"
+enabled = true
+game = ["8bc760ee0dcf"]
+needs = ["dt_trackir.dll"]
+events = ["frame"]
+
+[[setting]]
+name = "toggle test"
+default = "Ctrl+Alt+T"
+help = "Toggle singleplayer TrackIR camera control while seated."
+
+[[setting]]
+name = "recenter"
+default = "Ctrl+Alt+R"
+help = "Center current head orientation relative to the normal camera."
+
+[[setting]]
+name = "yaw sensitivity"
+default = "65"
+help = "Horizontal gain in percent (0-200). Adjust live in the settings menu."
+
+[[setting]]
+name = "pitch sensitivity"
+default = "65"
+help = "Vertical gain in percent (0-200). Adjust live in the settings menu."
+
+[[setting]]
+name = "invert yaw"
+default = "false"
+help = "Invert horizontal head tracking."
+
+[[setting]]
+name = "invert pitch"
+default = "false"
+help = "Invert vertical head tracking."
+
+[[setting]]
+name = "z sensitivity"
+default = "150"
+help = "Forward/backward position gain in percent (0-200). Maximum lean 30 cm forward / 20 cm backward."
+
+[[setting]]
+name = "invert z"
+default = "false"
+help = "Invert forward/backward head movement."
+
+[[setting]]
+name = "y sensitivity"
+default = "100"
+help = "Vertical position gain in percent (0-200)."
+
+[[setting]]
+name = "y limit up cm"
+default = "15"
+help = "Upper camera height offset limit in cm (0-40)."
+
+[[setting]]
+name = "y limit down cm"
+default = "15"
+help = "Lower camera height offset limit in cm (0-20)."
+
+[[setting]]
+name = "invert y"
+default = "false"
+help = "Invert up/down head position."
+
+[[setting]]
+name = "joystick toggle"
+default = "none"
+help = "Learn via the menu. Controller instance ID and button number."
+
+[[setting]]
+name = "joystick recenter"
+default = "none"
+help = "Learn via the menu. Controller instance ID and button number."
+
+[[setting]]
+name = "open settings"
+default = "Ctrl+Alt+J"
+help = "Open or close the mouse-operated TrackIR settings window."
+
+[[setting]]
+name = "x enabled"
+default = "true"
+help = "Enable independent physical sideways movement, not head rotation."
+
+[[setting]]
+name = "x sensitivity"
+default = "100"
+help = "Sideways position gain in percent (0-200)."
+
+[[setting]]
+name = "x limit cm"
+default = "15"
+help = "Maximum displacement left or right, in cm (0-40)."
+
+[[setting]]
+name = "x deadzone cm"
+default = "2"
+help = "Physical sideways head movement ignored around center, in cm (0-5)."
+
+[[setting]]
+name = "invert x"
+default = "false"
+help = "Invert sideways head movement."

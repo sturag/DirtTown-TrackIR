@@ -1,0 +1,8 @@
+Dear ImGui Japanese glyph range data (CC BY 4.0)
+Joyo Kanji list: Agency for Cultural Affairs, Japan
+https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/
+Jinmeiyo Kanji list: Ministry of Justice, Japan
+http://www.moj.go.jp/MINJI/minji86.html
+License: https://creativecommons.org/licenses/by/4.0/
+Data transformed into glyph code-point ranges by Dear ImGui.
+Source: https://github.com/ocornut/imgui

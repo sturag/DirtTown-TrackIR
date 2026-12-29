@@ -1,0 +1,35 @@
+name: Build and test
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-mock-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc g++ binutils python3 file
+      - name: Cross-build x64 DLL
+        run: sh build-linux.sh
+      - name: Run simulated host tests
+        run: sh tests/run-linux.sh
+  windows-msvc:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with MSVC
+        shell: pwsh
+        run: ./Build-Windows.ps1
+      - name: Package native build for testing
+        run: python tools/package_release.py --toolchain msvc
+      - name: Upload experimental CI build
+        uses: actions/upload-artifact@v4
+        with:
+          name: trackir-msvc-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
