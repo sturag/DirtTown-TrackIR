@@ -10,7 +10,7 @@ Push-Location $root
 try {
     New-Item -ItemType Directory -Force .build\msvc | Out-Null
     $imgui = 'third_party\imgui-1.92.9-docking'
-    $cfg = '/FIinclude\imconfig_game.h /DIMGUI_DISABLE_TIME_FUNCTIONS /DIMGUI_DISABLE_FILE_FUNCTIONS /DIMGUI_DISABLE_DEFAULT_ALLOCATORS'
+    $cfg = '/FIimconfig_game.h /DIMGUI_DISABLE_TIME_FUNCTIONS /DIMGUI_DISABLE_FILE_FUNCTIONS /DIMGUI_DISABLE_DEFAULT_ALLOCATORS'
     $cpp = "cl /nologo /TP /std:c++17 /O2 /W1 /MT /EHsc /DNDEBUG /Iinclude /I$imgui $cfg /c /Fo.build\msvc\ src\menu_ui.cpp $imgui\imgui.cpp $imgui\imgui_draw.cpp $imgui\imgui_widgets.cpp $imgui\imgui_tables.cpp"
     $c = 'cl /nologo /TC /std:c11 /O2 /W3 /MT /Iinclude /c src\trackir.c /Fo.build\msvc\trackir.obj'
     $link = 'cl /nologo /LD /MT .build\msvc\trackir.obj .build\msvc\menu_ui.obj .build\msvc\imgui.obj .build\msvc\imgui_draw.obj .build\msvc\imgui_widgets.obj .build\msvc\imgui_tables.obj /Fe:mods\trackir\dt_trackir.dll /link user32.lib advapi32.lib kernel32.lib'
