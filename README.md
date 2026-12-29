@@ -9,10 +9,14 @@ Look around, lean in, and keep your hands on the controls.
 
 | Branch | Mod version | Game branch and build | Mod Loader |
 |---|---|---|---|
-| `main` | 0.7.1 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
-| `staging` (this branch) | 0.8.0-staging.1 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
+| `main` | 0.7.2 | Public 0.2.0, `8bc760ee0dcf`, Steam 27535554 | 4.1.6 or compatible later version |
+| `staging` (this branch) | 0.8.0-staging.2 | Staging5, `d92831bb5c11`, Steam 27700264 | 4.1.7 or compatible later version |
 
 Windows x64, singleplayer cab view only. New game builds are not automatically supported. **Do not use the Public build on Staging5 or vice versa.** Multiplayer is not supported at present.
+
+## Build and validation
+
+Native Windows/MSVC is the preferred release build method. Previous MSVC CI builds for both supported branches were tested in-game by Peter. The updated release packages still require their own in-game and security checks before publication. GNU remains available as an alternative build and mock-test route. A clean scan does not guarantee safety.
 
 ## Features
 

@@ -1,15 +1,15 @@
-# Building Dirt Town TrackIR – v0.8.0-staging.1
+# Building Dirt Town TrackIR – v0.8.0-staging.2
 
-This archive contains the source tree used for the v0.8.0-staging.1 beta, the
+This checkout contains the mod source, the
 manifest, pinned Dear ImGui sources, build scripts and simulated tests.
 The original C/C++ implementation is unchanged. No precompiled DLL,
 NaturalPoint SDK headers, sample projects or NPClient binaries are included.
 
-The released binary uses a GNU cross-build targeting the Microsoft x64 ABI.
-An alternative native MSVC build script is provided. MSVC output will not
-have the same hash as the published GNU DLL, and the MSVC build has not yet
-been tested on Windows. Do not interpret a successful compilation or a scan
-result as proof that any binary is safe.
+Native Windows x64 MSVC is the preferred release build method. The previous
+MSVC CI build for this branch was confirmed working in-game by Peter. The
+new release package must still be checked in-game and scanned before
+publication. GNU cross-builds remain an alternative and may produce different
+binary hashes. A successful build or scan does not prove a binary safe.
 
 ## Windows build (native MSVC)
 1. Install Visual Studio 2022 Build Tools with Desktop development with C++,
@@ -31,9 +31,9 @@ result as proof that any binary is safe.
 6. If you choose to test the resulting DLL, close Dirt Town, back up your
    current mod files outside the mods folder, then install the locally
    compiled DLL and the matching mod.toml together. Use singleplayer cab
-   view in the supported build only. Instructions are in README.txt.
+   view in the supported build only. Instructions are in README.md.
 
-## Linux GNU cross-build (release build route)
+## Linux GNU cross-build (alternative build and test route)
 Requires x86-64 Linux, GCC/G++, GNU binutils with i386pep support, Python 3,
 and standard build utilities. The original build script generates temporary
 import libraries; these stubs are build artifacts only, not runtime files.
@@ -45,7 +45,7 @@ The tests run a Linux mock host with the Microsoft x64 ABI and simulated
 Windows imports. They are not a replacement for a real Dirt Town/TrackIR
 Windows test. Do not install any .build artifacts in the game.
 
-## Published release reference
+## Historical GNU binary reference (not the current MSVC build)
 Version: 0.8.0-staging.1
 Supported game build: Staging5 d92831bb5c11 (Steam 27700264)
 Locally tested GNU beta dt_trackir.dll SHA-256:
@@ -86,11 +86,11 @@ and applicable third-party terms.
 
 ## CI builds and packaging
 
-GitHub Actions runs the GNU mock-host tests on Linux and attempts the
-native MSVC build on Windows. The workflow uploads a ZIP and SHA-256
-checksum as a build artifact, not as an official release. Native MSVC
-builds are experimental until tested in the game. A successful CI run
-is not proof of runtime compatibility or security.
+GitHub Actions runs the GNU mock-host tests on Linux and the native MSVC
+build on Windows. The workflow uploads a ZIP and SHA-256 checksum as
+a build artifact, not as an official release. Prefer the MSVC artifact
+for release after validating that exact package in the game. A successful
+CI run is not proof of runtime compatibility or security.
 
 After a successful build, use Python 3 to package the DLL for testing:
 

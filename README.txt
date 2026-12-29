@@ -1,4 +1,4 @@
-DIRT TOWN TRACKIR SUPPORT | 0.8.0-staging.1
+DIRT TOWN TRACKIR SUPPORT | 0.8.0-staging.2
 EXPERIMENTAL BETA - Windows x64, singleplayer only.
 
 Supported game: Staging5 d92831bb5c11 (Steam build 27700264)
@@ -49,7 +49,9 @@ The GNU Windows x64 PE binary passed mock-host tests for camera restoration,
 all movement axes, menu sliders, two joysticks, runtime failure fallback,
 refused camera hook with settings saving and no camera writes, and rejection
 of Public/unknown build IDs. Peter tested the GNU beta in the game on the exact Staging5 build.
-Native MSVC build and broader testing remain pending.
+Peter also confirmed the previous native MSVC CI build worked in-game.
+Validate the updated release package before publication. Broader testing
+remains pending.
 The published stable release is unchanged. This beta is experimental.
 
 PRIVACY / CREDITS

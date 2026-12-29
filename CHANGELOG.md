@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0-staging.2 – Staging5 beta
+- Use native Windows x64 MSVC for the planned release build.
+- Fix MSVC ImGui include path and Linux GNU cross-build Fortify references.
+- No new camera or controller behavior; prior MSVC builds were tested on the matching game branch.
+- Shared-camera conflict remains unresolved; multiplayer is not supported.
+- Final release artifacts require validation before publication.
+
 ## 0.8.0-staging.1 – Staging5 beta
 - Separate Staging5 build `d92831bb5c11` (Steam 27700264), requires Mod Loader 4.1.7.
 - Settings menu stays available if the camera hook is refused; tracking remains disabled.
